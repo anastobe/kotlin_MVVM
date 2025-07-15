@@ -1,5 +1,40 @@
 package com.example.auththree
 
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.auththree.databinding.FragmentClockBinding
+import com.example.auththree.ui.adapter.ClockAdapter
+import com.example.auththree.ui.viewmodel.ClockViewModel
 
-class ClockFragment : Fragment(R.layout.fragment_clock)
+class ClockFragment : Fragment() {
+
+    private lateinit var binding: FragmentClockBinding
+    private lateinit var viewModel: ClockViewModel
+    private lateinit var adapter: ClockAdapter
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        binding = FragmentClockBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        adapter = ClockAdapter(listOf())
+        binding.examRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+        binding.examRecyclerView.adapter = adapter
+
+        viewModel = ViewModelProvider(this)[ClockViewModel::class.java]
+
+        viewModel.clocks.observe(viewLifecycleOwner) { list ->
+            adapter.updateClock(list)
+        }
+
+        viewModel.fetchClock()
+    }
+}

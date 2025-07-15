@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         loginButton.setOnClickListener {
-            val loginId = "0334334"
+            val loginId = "40005"
             val password = "91r+ciMmICk=:V739S7GOGVQKNBu5:7A4IrCxoTHZxD9iX1tJI0Q=="
             val deviceId = "321321"
 
@@ -66,8 +66,8 @@ class MainActivity : AppCompatActivity() {
             }
                 result.onFailure {
 
-//                    val intent = Intent(this, ThirdActivity::class.java)
-//                    startActivity(intent)
+                    val intent = Intent(this, ThirdActivity::class.java)
+                    startActivity(intent)
 
                     Toast.makeText(this, "Login Failed: ${it.message}", Toast.LENGTH_LONG).show()
                     it.printStackTrace()  // ✅ helpful in Logcat
