@@ -29,7 +29,7 @@ class MainActivity : AppCompatActivity() {
 
 
         buttonShowTab.setOnClickListener {
-            val intent = Intent(this, ThirdActivity::class.java)
+            val intent = Intent(this, SecondActivity::class.java)
             startActivity(intent)
         }
 

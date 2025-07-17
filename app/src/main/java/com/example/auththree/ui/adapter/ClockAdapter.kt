@@ -19,7 +19,6 @@ class ClockAdapter(private var clocks: List<ClockItem>) :
     override fun onBindViewHolder(holder: ClockViewHolder, position: Int) {
         val item = clocks[position]
         holder.binding.examTitle.text = item.title
-        holder.binding.examDate.text = item.date
     }
 
     override fun getItemCount(): Int = clocks.size
