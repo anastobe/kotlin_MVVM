@@ -17,7 +17,11 @@ class ClockFragment : Fragment() {
     private lateinit var viewModel: ClockViewModel
     private lateinit var adapter: ClockAdapter
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         binding = FragmentClockBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -29,12 +33,21 @@ class ClockFragment : Fragment() {
         binding.examRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.examRecyclerView.adapter = adapter
 
-        viewModel = ViewModelProvider(this)[ClockViewModel::class.java]
+        // ✅ Updated ViewModel provider
+        viewModel = ViewModelProvider(
+            this,
+            ViewModelProvider.AndroidViewModelFactory.getInstance(requireActivity().application)
+        )[ClockViewModel::class.java]
 
+        // ✅ Observe LiveData
         viewModel.clocks.observe(viewLifecycleOwner) { list ->
             adapter.updateClock(list)
         }
 
-        viewModel.fetchClock()
+        // ✅ Load from DB first (fast UI)
+        viewModel.loadFromDb()
+
+        // ✅ Then refresh from API and store in DB
+        viewModel.fetchClocksFromApi()
     }
 }
