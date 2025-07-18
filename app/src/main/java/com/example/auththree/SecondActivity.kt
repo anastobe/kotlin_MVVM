@@ -1,29 +1,26 @@
 package com.example.auththree
 
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
-import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.viewModels
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.auththree.data.local.SessionManager
 import com.example.auththree.databinding.ActivitySecondBinding
+import com.example.auththree.ui.viewmodel.SecondViewModel
 
 class SecondActivity : ComponentActivity() {
 
     private lateinit var binding: ActivitySecondBinding
+    private val viewModel: SecondViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Inflate layout FIRST
+        // Set up view binding
         binding = ActivitySecondBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Get data from shared preferences
-        val sessionManager = SessionManager(this)
-        val loginData = sessionManager.getLoginResponse()
-
-        // ✅ Use view binding
-        binding.nameTextView.text = "Name: ${loginData?.user?.full_name}"
+        // Start Foreground Service via ViewModel (MVVM approach)
+        viewModel.startMyService(this)
     }
 }
