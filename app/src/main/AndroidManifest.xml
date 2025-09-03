@@ -23,6 +23,9 @@
             android:exported="false" />
             />
 
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyD3OveDAOQkvWjlbEkeJkG3y0SbVK-XeXk"/>
 
         <activity android:name=".ThirdActivity" />
         <activity
