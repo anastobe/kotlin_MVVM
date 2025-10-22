@@ -15,9 +15,9 @@ class ClockAdapter(private var clocks: List<ClockItem>) :
         val binding = ItemClockBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ClockViewHolder(binding)
     }
-
     override fun onBindViewHolder(holder: ClockViewHolder, position: Int) {
         val item = clocks[position]
+
         holder.binding.examTitle.text = item.title
     }
 

@@ -11,7 +11,7 @@ import retrofit2.http.POST
 interface ApiService {
 
     @POST("login")
-    suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
+    suspend fun login(@Body request: LoginRequest): LoginResponse
 
     @GET("posts")  // From https://jsonplaceholder.typicode.com/posts
     suspend fun getClockData(): Response<List<ClockItem>>

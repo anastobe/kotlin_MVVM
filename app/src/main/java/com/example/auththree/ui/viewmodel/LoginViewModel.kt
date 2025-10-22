@@ -11,23 +11,28 @@ class LoginViewModel : ViewModel() {
     private val repository = LoginRepository()
     val loginResult = MutableLiveData<Result<LoginResponse>>()
 
-    fun login(loginId: String, password: String, deviceId: String) {
+    fun login(loginId: String, password: String) {
+
+//        println("response → Code: $loginId , $password")
+
         viewModelScope.launch {
             try {
-                val request = LoginRequest(loginId, password, deviceId)
+                val request = LoginRequest(loginId, password)
                 val response = repository.loginUser(request)
 
-                if (response.isSuccessful && response?.body() != null) {
+                println("response → Code: $response")
 
-                    println("🔁 Response body: ${response?.body()}")
-
-
-                    loginResult.postValue(Result.success(response.body()!!))
-                } else {
-                    val errorBody = response.errorBody()?.string()
-                    println("❌ Login failed → Code: ${response.code()}, Error: $errorBody")
-                    loginResult.postValue(Result.failure(Exception("Login failed → Code: ${response.code()}, Error: $errorBody")))
-                }
+//                if (response.isSuccessful && response?.body() != null) {
+//
+//                    println("🔁 Response body: ${response?.body()}")
+//
+//
+//                    loginResult.postValue(Result.success(response.body()!!))
+//                } else {
+//                    val errorBody = response.errorBody()?.string()
+//                    println("❌ Login failed → Code: ${response.code()}, Error: $errorBody")
+//                    loginResult.postValue(Result.failure(Exception("Login failed → Code: ${response.code()}, Error: $errorBody")))
+//                }
 
 
             } catch (e: Exception) {

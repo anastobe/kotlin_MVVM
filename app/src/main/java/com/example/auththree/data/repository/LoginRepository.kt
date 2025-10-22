@@ -5,7 +5,7 @@ import com.example.auththree.data.model.LoginResponse
 import com.example.auththree.data.remote.RetrofitClient
 
 class LoginRepository {
-    suspend fun loginUser(request: LoginRequest): Response<LoginResponse> {
+    suspend fun loginUser(request: LoginRequest): LoginResponse {
         return RetrofitClient.apiService.login(request)
     }
 

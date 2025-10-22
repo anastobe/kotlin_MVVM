@@ -34,14 +34,13 @@ class MainActivity : AppCompatActivity() {
         }
 
         loginButton.setOnClickListener {
-            val loginId = "40005"
-            val password = "91r+ciMmICk=:V739S7GOGVQKNBu5:7A4IrCxoTHZxD9iX1tJI0Q=="
-            val deviceId = "321321"
+            val username = "advisor"
+            val password = "Uhf@1234"
 
-            println("Login Info -> loginId: $loginId, password: $password, deviceId: $deviceId")
+//            println("Login Info")
 
-            if (loginId.isNotEmpty() && password.isNotEmpty()) {
-                viewModel.login(loginId, password, deviceId)
+            if (username.isNotEmpty() && password.isNotEmpty()) {
+                viewModel.login(username, password)
             } else {
                 Toast.makeText(this, "Please enter both fields", Toast.LENGTH_SHORT).show()
             }
